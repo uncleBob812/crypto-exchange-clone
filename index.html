@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoExchange Pro - Modern Cryptocurrency Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Flowbite Components -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --background: oklch(0.05 0 0);
+            --foreground: oklch(0.98 0 0);
+            --primary: oklch(0.75 0.25 260);
+            --secondary: oklch(0.85 0.15 120);
+            --accent: oklch(0.65 0.3 30);
+            --muted: oklch(0.15 0 0);
+            --border: oklch(0.25 0 0);
+            --radius: 1rem;
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-sans);
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, oklch(0.75 0.25 260) 0%, oklch(0.65 0.3 30) 50%, oklch(0.85 0.15 120) 100%);
+        }
+
+        .coin-card {
+            transition: all 300ms ease-out;
+        }
+
+        .coin-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .price-up {
+            color: #10b981;
+        }
+
+        .price-down {
+            color: #ef4444;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 500ms ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-50 border-b border-gray-800">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                        <i data-lucide="bitcoin" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-2xl font-bold">CryptoExchange</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="hover:text-primary transition-colors">Buy Crypto</a>
+                    <a href="#" class="hover:text-primary transition-colors">Markets</a>
+                    <a href="#" class="hover:text-primary transition-colors">Trade</a>
+                    <a href="#" class="hover:text-primary transition-colors">Earn</a>
+                    <a href="#" class="hover:text-primary transition-colors">NFT</a>
+                    <a href="#" class="hover:text-primary transition-colors">Card</a>
+                </div>
+
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 rounded-lg border border-gray-700 hover:border-primary transition-colors">
+                        Sign In
+                    </button>
+                    <button class="px-6 py-2 rounded-lg bg-primary text-white font-semibold hover:opacity-90 transition-opacity">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="container mx-auto px-4 py-16 md:py-24">
+        <div class="max-w-4xl mx-auto text-center animate-fadeIn">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                The World's Fastest Growing
+                <span class="gradient-text bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+                    Crypto Platform
+                </span>
+            </h1>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Join 80+ million users buying, selling, and trading Bitcoin, Ethereum, and 250+ cryptocurrencies.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-4 rounded-xl bg-primary text-white font-semibold text-lg hover:opacity-90 transition-opacity">
+                    Get Started for Free
+                </button>
+                <button class="px-8 py-4 rounded-xl glass border border-gray-700 hover:border-primary transition-colors text-lg">
+                    Download App
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Overview -->
+    <section class="container mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold mb-8">Live Market Prices</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Bitcoin Card -->
+            <div class="coin-card glass p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500/20 flex items-center justify-center">
+                            <i data-lucide="bitcoin" class="w-6 h-6 text-yellow-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Bitcoin</h3>
+                            <p class="text-sm text-gray-400">BTC</p>
+                        </div>
+                    </div>
+                    <span class="price-up font-bold">+2.4%</span>
+                </div>
+                <div class="text-2xl font-bold mb-2">$68,421.50</div>
+                <p class="text-sm text-gray-400">24h Volume: $32.4B</p>
+            </div>
+
+            <!-- Ethereum Card -->
+            <div class="coin-card glass p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
+                            <i data-lucide="circle" class="w-6 h-6 text-purple-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Ethereum</h3>
+                            <p class="text-sm text-gray-400">ETH</p>
+                        </div>
+                    </div>
+                    <span class="price-up font-bold">+1.8%</span>
+                </div>
+                <div class="text-2xl font-bold mb-2">$3,542.80</div>
+                <p class="text-sm text-gray-400">24h Volume: $18.7B</p>
+            </div>
+
+            <!-- Solana Card -->
+            <div class="coin-card glass p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-pink-500/20 flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-pink-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Solana</h3>
+                            <p class="text-sm text-gray-400">SOL</p>
+                        </div>
+                    </div>
+                    <span class="price-down font-bold">-0.5%</span>
+                </div>
+                <div class="text-2xl font-bold mb-2">$142.30</div>
+                <p class="text-sm text-gray-400">24h Volume: $4.2B</p>
+            </div>
+
+            <!-- Cardano Card -->
+            <div class="coin-card glass p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-6 h-6 text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Cardano</h3>
+                            <p class="text-sm text-gray-400">ADA</p>
+                        </div>
+                    </div>
+                    <span class="price-up font-bold">+3.2%</span>
+                </div>
+                <div class="text-2xl font-bold mb-2">$0.58</div>
+                <p class="text-sm text-gray-400">24h Volume: $1.8B</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="container mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold mb-12 text-center">Why Choose CryptoExchange?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-2xl">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                    <i data-lucide="shield" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Military-Grade Security</h3>
+                <p class="text-gray-400">Your funds are protected with institutional-grade security and insurance coverage.</p>
+            </div>
+
+            <div class="glass p-8 rounded-2xl">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                    <i data-lucide="zap" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Lightning Fast Trading</h3>
+                <p class="text-gray-400">Execute trades in milliseconds with our high-performance matching engine.</p>
+            </div>
+
+            <div class="glass p-8 rounded-2xl">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mb-6">
+                    <i data-lucide="globe" class="w-8 h-8 text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Global Access</h3>
+                <p class="text-gray-400">Available in 90+ countries with support for 50+ fiat currencies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mx-auto px-4 py-16">
+        <div class="glass rounded-3xl p-12 text-center">
+            <h2 class="text-4xl font-bold mb-6">Start Your Crypto Journey Today</h2>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Join millions of users worldwide who trust CryptoExchange for their cryptocurrency needs.
+            </p>
+            <button class="px-10 py-4 rounded-xl bg-primary text-white font-semibold text-lg hover:opacity-90 transition-opacity">
+                Create Free Account
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 mt-16">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-full gradient-bg flex items-center justify-center">
+                            <i data-lucide="bitcoin" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="text-2xl font-bold">CryptoExchange</span>
+                    </div>
+                    <p class="text-gray-400">The world's leading cryptocurrency platform.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Products</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Buy Crypto</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Exchange</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Wallet</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Card</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Press</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Support</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">API Documentation</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">System Status</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2026 CryptoExchange. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Simple price animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const priceElements = document.querySelectorAll('.coin-card .text-2xl');
+            priceElements.forEach(el => {
+                const originalPrice = el.textContent;
+                setInterval(() => {
+                    const change = (Math.random() - 0.5) * 100;
+                    const newPrice = parseFloat(originalPrice.replace(/[^0-9.]/g, '')) + change;
+                    el.textContent = '$' + newPrice.toFixed(2);
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
